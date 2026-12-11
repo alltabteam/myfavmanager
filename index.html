@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MyFavManager: Bookmark manager</title>
-<meta name="description" content="MyFavManager helps you see, sort and clean Chrome bookmarks with a tree view, search, duplicate finder and JSON import and export. Local and private.">
+<title data-i18n="doc_title">MyFavManager: Bookmark manager</title>
+<meta name="description" data-i18n-content="meta_desc" content="MyFavManager helps you see, sort and clean Chrome bookmarks with a tree view, search, duplicate finder and JSON import and export. Local and private.">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F9FAFF">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#111418">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
@@ -53,6 +53,11 @@
   .topbar nav{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap;align-items:center}
   .topbar nav a{color:var(--md-on-surface-variant);text-decoration:none;padding:8px 12px;border-radius:9999px}
   .topbar nav a:hover{background:var(--md-surface-container-high);color:var(--md-on-surface)}
+  .topbar nav a.home-link{display:inline-flex;align-items:center;gap:6px}
+  .topbar nav a.home-link svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
+  .lang-select{height:40px;border-radius:9999px;border:1px solid var(--md-outline-variant);background:var(--md-surface-container);color:var(--md-on-surface-variant);font:inherit;font-size:14px;font-weight:500;line-height:38px;padding-inline-start:16px;padding-inline-end:36px;cursor:pointer;max-width:190px;appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%238A919E' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");background-repeat:no-repeat;background-size:14px;background-position:right 14px center}
+  [dir="rtl"] .lang-select{background-position:left 14px center}
+  .lang-select:hover{background:var(--md-surface-container-high);color:var(--md-on-surface)}
   .icon-btn{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:9999px;color:var(--md-on-surface-variant);flex:0 0 auto}
   .icon-btn:hover{background:var(--md-surface-container-high);color:var(--md-on-surface)}
   .icon-btn svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
@@ -69,7 +74,7 @@
   .hero{margin-top:32px}
   .hero-box{background:var(--md-surface-container);border-radius:28px;padding:48px 40px;
     display:grid;grid-template-columns:1.02fr .98fr;gap:48px;align-items:start}
-  @media (max-width:920px){.hero-box{grid-template-columns:1fr;padding:32px 24px}}
+  @media (max-width:920px){.hero-box{grid-template-columns:minmax(0,1fr);padding:32px 24px}.hero-box>*{min-width:0}}
   .hero-box .eyebrow-row{display:flex;align-items:center;gap:12px;margin-bottom:20px}
   .hero-box .eyebrow-row .chip{background:var(--md-surface)}
   .hero-box .tag{margin:16px 0 0;max-width:34rem}
@@ -136,6 +141,10 @@
   @media (max-width:640px){
     section{padding-top:56px} footer{margin-top:64px}
     .topbar nav a.label-l{display:none}
+    .topbar-in{flex-wrap:wrap}
+    .lang-select{max-width:150px}
+    .topbar nav a[href="https://alltabteam.github.io/alltab-extensions/"]{display:inline-flex;align-items:center;font-size:0;line-height:0}
+    .topbar nav a[href="https://alltabteam.github.io/alltab-extensions/"] svg{width:20px;height:20px;flex:none}
   }
 
   .zoomable{cursor:zoom-in}
@@ -151,17 +160,17 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="AllTab">
 <meta property="og:title" content="MyFavManager">
-<meta property="og:description" content="MyFavManager helps you see, sort and clean Chrome bookmarks with a tree view, search, duplicate finder and JSON import and export. Local and private.">
+<meta property="og:description" data-i18n-content="meta_desc" content="MyFavManager helps you see, sort and clean Chrome bookmarks with a tree view, search, duplicate finder and JSON import and export. Local and private.">
 <meta property="og:url" content="https://alltabteam.github.io/myfavmanager/">
 <meta property="og:image" content="https://alltabteam.github.io/myfavmanager/assets/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="MyFavManager: Your bookmarks, finally in order">
+<meta property="og:image:alt" data-i18n-content="og_alt" content="MyFavManager: Your bookmarks, finally in order">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="MyFavManager">
-<meta name="twitter:description" content="MyFavManager helps you see, sort and clean Chrome bookmarks with a tree view, search, duplicate finder and JSON import and export. Local and private.">
+<meta name="twitter:description" data-i18n-content="meta_desc" content="MyFavManager helps you see, sort and clean Chrome bookmarks with a tree view, search, duplicate finder and JSON import and export. Local and private.">
 <meta name="twitter:image" content="https://alltabteam.github.io/myfavmanager/assets/og-image.png">
-<meta name="twitter:image:alt" content="MyFavManager: Your bookmarks, finally in order">
+<meta name="twitter:image:alt" data-i18n-content="og_alt" content="MyFavManager: Your bookmarks, finally in order">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -206,9 +215,25 @@
     <img src="assets/favicon-32.png" alt="" width="36" height="36">
     <span class="title-m">MyFavManager</span>
     <nav>
-      <a class="label-l" href="#features">Features</a>
-      <a class="label-l" href="#screenshots">Screenshots</a>
-      <a class="label-l" href="#privacy">Privacy</a>
+      <a class="label-l" href="#features" data-i18n="nav_features">Features</a>
+      <a class="label-l" href="#screenshots" data-i18n="nav_screenshots">Screenshots</a>
+      <a class="label-l" href="#privacy" data-i18n="nav_privacy">Privacy</a>
+      <a class="label-l home-link" href="https://alltabteam.github.io/alltab-extensions/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>AllTab Labs</a>
+      <select id="lang-select" class="lang-select" data-i18n-aria="lang_aria" aria-label="Choose language">
+        <option value="en">English</option>
+        <option value="es">Español</option>
+        <option value="fr">Français</option>
+        <option value="pt">Português</option>
+        <option value="de">Deutsch</option>
+        <option value="zh">中文</option>
+        <option value="ja">日本語</option>
+        <option value="ru">Русский</option>
+        <option value="hi">हिन्दी</option>
+        <option value="ar">العربية</option>
+        <option value="id">Bahasa Indonesia</option>
+        <option value="bn">বাংলা</option>
+        <option value="ur">اردو</option>
+      </select>
     </nav>
   </div>
 </header>
@@ -219,100 +244,100 @@
     <div class="hero-box">
       <div>
         <div class="eyebrow-row">
-          <span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6-4z"/></svg>Bookmark manager</span>
+          <span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6-4z"/></svg><span data-i18n="hero_chip">Bookmark manager</span></span>
         </div>
-        <h1 class="display">Your bookmarks, finally in order.</h1>
-        <p class="tag body-l onvar">See, sort and clean your Chrome bookmarks: tree view, instant search, duplicates, tags, dead-link scans and backups, in five languages, entirely on your device.</p>
+        <h1 class="display" data-i18n="hero_title">Your bookmarks, finally in order.</h1>
+        <p class="tag body-l onvar" data-i18n="hero_tag">See, sort and clean your Chrome bookmarks: tree view, instant search, duplicates, tags, dead-link scans and backups, in five languages, entirely on your device.</p>
         <div class="btn-row">
-          <a class="btn filled" href="#screenshots">See it in action</a>
-          <a class="btn tonal" href="#features">Explore features</a>
+          <a class="btn filled" href="#screenshots" data-i18n="hero_cta_action">See it in action</a>
+          <a class="btn tonal" href="#features" data-i18n="hero_cta_features">Explore features</a>
         </div>
         <div class="chips">
-          <span class="chip"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>100% local</span>
-          <span class="chip"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>No account</span>
-          <span class="chip"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>5 languages</span>
+          <span class="chip"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-i18n="chip_local">100% local</span></span>
+          <span class="chip"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-i18n="chip_no_account">No account</span></span>
+          <span class="chip"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-i18n="chip_languages">5 languages</span></span>
         </div>
       </div>
       <div class="tree-card">
         <div class="tree-search">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg>
-          <input id="treeSearch" type="search" placeholder="Search this example tree…" aria-label="Search the example bookmark tree">
+          <input id="treeSearch" type="search" placeholder="Search this example tree…" aria-label="Search the example bookmark tree" data-i18n-placeholder="tree_search_placeholder" data-i18n-aria="tree_search_aria">
         </div>
         <div class="tree" id="tree">
           <details open>
-            <summary><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg><svg class="ficon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>Work<span class="count">3</span></summary>
+            <summary><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg><svg class="ficon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg><span data-i18n="folder_work">Work</span><span class="count">3</span></summary>
             <div class="tree-children">
-              <div class="bm"><span class="ava" style="background:#D2E4FF;color:#001D35">G</span><span class="bt"><span class="t">GitHub</span><span class="d">github.example.com</span></span><span class="tagchip">dev</span><svg class="star" viewBox="0 0 24 24" aria-label="Starred"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg></div>
-              <div class="bm"><span class="ava" style="background:#F5E0C8;color:#2A1A05">M</span><span class="bt"><span class="t">MDN Web Docs</span><span class="d">developer.mozilla.org</span></span><span class="tagchip">docs</span></div>
-              <div class="bm"><span class="ava" style="background:#C6E8DD;color:#05301F">C</span><span class="bt"><span class="t">Chrome Extensions docs</span><span class="d">developer.chrome.com</span></span><span class="tagchip">dev</span></div>
+              <div class="bm"><span class="ava" style="background:#D2E4FF;color:#001D35">G</span><span class="bt"><span class="t">GitHub</span><span class="d">github.example.com</span></span><span class="tagchip" data-i18n="tag_dev">dev</span><svg class="star" viewBox="0 0 24 24" aria-label="Starred" data-i18n-aria="starred"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg></div>
+              <div class="bm"><span class="ava" style="background:#F5E0C8;color:#2A1A05">M</span><span class="bt"><span class="t">MDN Web Docs</span><span class="d">developer.mozilla.org</span></span><span class="tagchip" data-i18n="tag_docs">docs</span></div>
+              <div class="bm"><span class="ava" style="background:#C6E8DD;color:#05301F">C</span><span class="bt"><span class="t" data-i18n="bm_chrome_docs">Chrome Extensions docs</span><span class="d">developer.chrome.com</span></span><span class="tagchip" data-i18n="tag_dev">dev</span></div>
             </div>
           </details>
           <details open>
-            <summary><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg><svg class="ficon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>Reading<span class="count">2</span></summary>
+            <summary><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg><svg class="ficon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg><span data-i18n="folder_reading">Reading</span><span class="count">2</span></summary>
             <div class="tree-children">
-              <div class="bm"><span class="ava" style="background:#E8DEF8;color:#1D192B">W</span><span class="bt"><span class="t">Wikipedia, Bookmark (computing)</span><span class="d">wikipedia.org</span></span></div>
-              <div class="bm"><span class="ava" style="background:#FFD8E4;color:#31111D">N</span><span class="bt"><span class="t">Design notes, week 12</span><span class="d">notes.example.com</span></span><span class="tagchip">read later</span><svg class="star" viewBox="0 0 24 24" aria-label="Starred"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg></div>
+              <div class="bm"><span class="ava" style="background:#E8DEF8;color:#1D192B">W</span><span class="bt"><span class="t" data-i18n="bm_wiki">Wikipedia, Bookmark (computing)</span><span class="d">wikipedia.org</span></span></div>
+              <div class="bm"><span class="ava" style="background:#FFD8E4;color:#31111D">N</span><span class="bt"><span class="t" data-i18n="bm_design_notes">Design notes, week 12</span><span class="d">notes.example.com</span></span><span class="tagchip" data-i18n="tag_read_later">read later</span><svg class="star" viewBox="0 0 24 24" aria-label="Starred" data-i18n-aria="starred"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg></div>
             </div>
           </details>
           <details>
-            <summary><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg><svg class="ficon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>Recipes<span class="count">2</span></summary>
+            <summary><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg><svg class="ficon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg><span data-i18n="folder_recipes">Recipes</span><span class="count">2</span></summary>
             <div class="tree-children">
-              <div class="bm"><span class="ava" style="background:#FFE5C2;color:#3A2700">R</span><span class="bt"><span class="t">Classic hummus</span><span class="d">recipes.example.com</span></span></div>
-              <div class="bm"><span class="ava" style="background:#DCCFF8;color:#2A1450">S</span><span class="bt"><span class="t">Weeknight tomato pasta</span><span class="d">recipes.example.com</span></span></div>
+              <div class="bm"><span class="ava" style="background:#FFE5C2;color:#3A2700">R</span><span class="bt"><span class="t" data-i18n="bm_hummus">Classic hummus</span><span class="d">recipes.example.com</span></span></div>
+              <div class="bm"><span class="ava" style="background:#DCCFF8;color:#2A1450">S</span><span class="bt"><span class="t" data-i18n="bm_pasta">Weeknight tomato pasta</span><span class="d">recipes.example.com</span></span></div>
             </div>
           </details>
         </div>
-        <p class="body-m onvar" id="treeCount" style="margin:10px 4px 0">Example tree, try searching “git”, “docs” or “read”.</p>
+        <p class="body-m onvar" id="treeCount" style="margin:10px 4px 0" data-i18n="tree_hint">Example tree, try searching “git”, “docs” or “read”.</p>
       </div>
     </div>
   </div>
 
   <section id="features">
     <div class="section-head">
-      <h2 class="headline-m">Everything to keep your bookmarks clean</h2>
-      <p class="body-l onvar">A complete manager for the bookmarks you already have in Chrome. Nothing leaves your device.</p>
+      <h2 class="headline-m" data-i18n="features_title">Everything to keep your bookmarks clean</h2>
+      <p class="body-l onvar" data-i18n="features_sub">A complete manager for the bookmarks you already have in Chrome. Nothing leaves your device.</p>
     </div>
     <div class="cards">
       <div class="card">
         <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6-4z"/></svg></div>
         <div>
-          <h3 class="title-m">Your bookmarks, your way</h3>
-          <p class="body-m onvar">Tree, list and grid views with fast search, tags, stars and notes on every bookmark.</p>
+          <h3 class="title-m" data-i18n="card1_title">Your bookmarks, your way</h3>
+          <p class="body-m onvar" data-i18n="card1_text">Tree, list and grid views with fast search, tags, stars and notes on every bookmark.</p>
         </div>
       </div>
       <div class="card">
         <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg></div>
         <div>
-          <h3 class="title-m">Find duplicates</h3>
-          <p class="body-m onvar">Duplicates detected by normalized URL, with merge and cleanup tools to keep only what you need.</p>
+          <h3 class="title-m" data-i18n="card2_title">Find duplicates</h3>
+          <p class="body-m onvar" data-i18n="card2_text">Duplicates detected by normalized URL, with merge and cleanup tools to keep only what you need.</p>
         </div>
       </div>
       <div class="card">
         <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg></div>
         <div>
-          <h3 class="title-m">Dead-link scanner</h3>
-          <p class="body-m onvar">A manual, cancellable scan flags broken links so you can remove or fix them.</p>
+          <h3 class="title-m" data-i18n="card3_title">Dead-link scanner</h3>
+          <p class="body-m onvar" data-i18n="card3_text">A manual, cancellable scan flags broken links so you can remove or fix them.</p>
         </div>
       </div>
       <div class="card">
         <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg></div>
         <div>
-          <h3 class="title-m">Tidy up fast</h3>
-          <p class="body-m onvar">Empty-folder cleanup, A–Z reorder, folder merging and rules that file new bookmarks by domain.</p>
+          <h3 class="title-m" data-i18n="card4_title">Tidy up fast</h3>
+          <p class="body-m onvar" data-i18n="card4_text">Empty-folder cleanup, A–Z reorder, folder merging and rules that file new bookmarks by domain.</p>
         </div>
       </div>
       <div class="card">
         <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg></div>
         <div>
-          <h3 class="title-m">Import &amp; export</h3>
-          <p class="body-m onvar">Netscape HTML (Chrome) and JSON with tags and notes, always with a preview before importing.</p>
+          <h3 class="title-m" data-i18n="card5_title">Import &amp; export</h3>
+          <p class="body-m onvar" data-i18n="card5_text">Netscape HTML (Chrome) and JSON with tags and notes, always with a preview before importing.</p>
         </div>
       </div>
       <div class="card">
         <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
         <div>
-          <h3 class="title-m">Sessions &amp; backups</h3>
-          <p class="body-m onvar">Save and restore window sessions, with an automatic weekly backup. Tags and notes stay on this device.</p>
+          <h3 class="title-m" data-i18n="card6_title">Sessions &amp; backups</h3>
+          <p class="body-m onvar" data-i18n="card6_text">Save and restore window sessions, with an automatic weekly backup. Tags and notes stay on this device.</p>
         </div>
       </div>
     </div>
@@ -320,40 +345,40 @@
 
   <section id="screenshots">
     <div class="section-head">
-      <h2 class="headline-m">Screenshots</h2>
-      <p class="body-l onvar">Manager, cleanup tools and settings.</p>
+      <h2 class="headline-m" data-i18n="nav_screenshots">Screenshots</h2>
+      <p class="body-l onvar" data-i18n="shots_sub">Manager, cleanup tools and settings.</p>
     </div>
     <div class="shots">
       <figure class="shot">
-        <img class="zoomable" title="Click to enlarge" src="assets/01-bookmarks.png" alt="MyFavManager showing bookmarks in a folders tree" width="1280" height="800" loading="lazy">
-        <figcaption class="label-l onvar">Manager, folders tree, search and tags</figcaption>
+        <img class="zoomable" title="Click to enlarge" src="assets/01-bookmarks.png" alt="MyFavManager showing bookmarks in a folders tree" data-i18n-title="click_enlarge" data-i18n-alt="shot1_alt" width="1280" height="800" loading="lazy">
+        <figcaption class="label-l onvar" data-i18n="shot1_cap">Manager, folders tree, search and tags</figcaption>
       </figure>
       <figure class="shot">
-        <img class="zoomable" title="Click to enlarge" src="assets/02-cleanup.png" alt="MyFavManager cleanup tools for duplicates and dead links" width="1280" height="800" loading="lazy">
-        <figcaption class="label-l onvar">Cleanup, duplicates and dead links</figcaption>
+        <img class="zoomable" title="Click to enlarge" src="assets/02-cleanup.png" alt="MyFavManager cleanup tools for duplicates and dead links" data-i18n-title="click_enlarge" data-i18n-alt="shot2_alt" width="1280" height="800" loading="lazy">
+        <figcaption class="label-l onvar" data-i18n="shot2_cap">Cleanup, duplicates and dead links</figcaption>
       </figure>
       <figure class="shot">
-        <img class="zoomable" title="Click to enlarge" src="assets/03-settings.png" alt="MyFavManager settings page" width="1280" height="800" loading="lazy">
-        <figcaption class="label-l onvar">Settings, language, theme and sync</figcaption>
+        <img class="zoomable" title="Click to enlarge" src="assets/03-settings.png" alt="MyFavManager settings page" data-i18n-title="click_enlarge" data-i18n-alt="shot3_alt" width="1280" height="800" loading="lazy">
+        <figcaption class="label-l onvar" data-i18n="shot3_cap">Settings, language, theme and sync</figcaption>
       </figure>
     </div>
   </section>
 
   <section id="privacy">
     <div class="section-head" style="margin-bottom:16px">
-      <h2 class="headline-m">Privacy</h2>
+      <h2 class="headline-m" data-i18n="nav_privacy">Privacy</h2>
     </div>
-    <p class="body-l onvar" style="max-width:44rem">MyFavManager works 100% locally: your bookmarks, tags and notes never leave your device; only settings can sync, if you enable it. Read the full <a href="https://alltabteam.github.io/extensions-privacy/#myfavmanager">privacy policy</a>.</p>
+    <p class="body-l onvar" style="max-width:44rem" data-i18n-html="privacy_text">MyFavManager works 100% locally: your bookmarks, tags and notes never leave your device; only settings can sync, if you enable it. Read the full <a href="https://alltabteam.github.io/extensions-privacy/#myfavmanager">privacy policy</a>.</p>
   </section>
 
   <section>
     <div class="promo">
-      <h2 class="headline-s">More from AllTab</h2>
-      <p class="body-l">AllTab is the all-in-one tab and session manager for Chrome: organize your tabs, save sessions and restore them whenever you need. Made by the same team.</p>
+      <h2 class="headline-s" data-i18n="promo_title">More from AllTab</h2>
+      <p class="body-l" data-i18n="promo_text">AllTab is the all-in-one tab and session manager for Chrome: organize your tabs, save sessions and restore them whenever you need. Made by the same team.</p>
       <div class="btn-row">
-        <a class="btn filled" href="https://alltab.pages.dev/">Visit the AllTab website</a>
-        <a class="btn on-tonal-outlined" href="https://chromewebstore.google.com/detail/ipgjkljonmehebcgcbinidmlcioabdog">AllTab on the Chrome Web Store</a>
-        <a class="btn on-tonal-outlined" href="https://alltab.pages.dev/donate.html">♥ Donate to AllTab</a>
+        <a class="btn filled" href="https://alltab.pages.dev/" data-i18n="promo_visit">Visit the AllTab website</a>
+        <a class="btn on-tonal-outlined" href="https://chromewebstore.google.com/detail/ipgjkljonmehebcgcbinidmlcioabdog" data-i18n="promo_store">AllTab on the Chrome Web Store</a>
+        <a class="btn on-tonal-outlined" href="https://alltab.pages.dev/donate.html" data-i18n="promo_donate">♥ Donate to AllTab</a>
       </div>
     </div>
   </section>
@@ -368,31 +393,31 @@
           <img src="assets/favicon-32.png" alt="" width="36" height="36">
           <span class="title-m">MyFavManager</span>
         </div>
-        <p class="body-m onvar" style="margin:12px 0 0;max-width:20rem">See, sort and clean your Chrome bookmarks, entirely on your device.</p>
+        <p class="body-m onvar" style="margin:12px 0 0;max-width:20rem" data-i18n="foot_tag">See, sort and clean your Chrome bookmarks, entirely on your device.</p>
       </div>
       <div class="foot-col">
-        <h3 class="title-m">Explore</h3>
-        <a class="body-m" href="#features">Features</a>
-        <a class="body-m" href="#screenshots">Screenshots</a>
-        <a class="body-m" href="#privacy">Privacy</a>
+        <h3 class="title-m" data-i18n="foot_explore">Explore</h3>
+        <a class="body-m" href="#features" data-i18n="nav_features">Features</a>
+        <a class="body-m" href="#screenshots" data-i18n="nav_screenshots">Screenshots</a>
+        <a class="body-m" href="#privacy" data-i18n="nav_privacy">Privacy</a>
       </div>
       <div class="foot-col">
         <h3 class="title-m">AllTab</h3>
-        <a class="body-m" href="https://alltab.pages.dev/">AllTab website</a>
-        <a class="body-m" href="https://alltab.pages.dev/donate.html">Donate to AllTab</a>
-        <a class="body-m" href="https://chromewebstore.google.com/detail/ipgjkljonmehebcgcbinidmlcioabdog">AllTab on the Chrome Web Store</a>
-        <a class="body-m" href="https://alltabteam.github.io/alltab-extensions/">AllTab Labs extensions</a>
-        <a class="body-m" href="https://alltabteam.github.io/extensions-privacy/">All extensions</a>
+        <a class="body-m" href="https://alltab.pages.dev/" data-i18n="foot_alltab_website">AllTab website</a>
+        <a class="body-m" href="https://alltab.pages.dev/donate.html" data-i18n="foot_donate">Donate to AllTab</a>
+        <a class="body-m" href="https://chromewebstore.google.com/detail/ipgjkljonmehebcgcbinidmlcioabdog" data-i18n="promo_store">AllTab on the Chrome Web Store</a>
+        <a class="body-m" href="https://alltabteam.github.io/alltab-extensions/" data-i18n="foot_labs">AllTab Labs extensions</a>
+        <a class="body-m" href="https://alltabteam.github.io/extensions-privacy/" data-i18n="foot_all_extensions">All extensions</a>
       </div>
       <div class="foot-col">
-        <h3 class="title-m">Support</h3>
-        <a class="body-m" href="https://alltab.pages.dev/">Contact AllTab</a>
-        <a class="body-m" href="https://alltabteam.github.io/extensions-privacy/#myfavmanager">Privacy policy</a>
+        <h3 class="title-m" data-i18n="foot_support">Support</h3>
+        <a class="body-m" href="https://alltab.pages.dev/" data-i18n="foot_contact">Contact AllTab</a>
+        <a class="body-m" href="https://alltabteam.github.io/extensions-privacy/#myfavmanager" data-i18n="foot_privacy_policy">Privacy policy</a>
       </div>
     </div>
     <div class="foot-bottom">
       <span class="body-m onvar">© 2026 AllTab</span>
-      <span class="body-m onvar">No trackers · No third-party resources</span>
+      <span class="body-m onvar" data-i18n="foot_no_trackers">No trackers · No third-party resources</span>
     </div>
   </div>
 </footer>
@@ -416,11 +441,23 @@
       if (q && any) d.open = true;
       d.style.display = (!q || any) ? '' : 'none';
     });
+    var t = function (key, params) {
+      if (window.AllTabI18n && window.AllTabI18n.t) return window.AllTabI18n.t(key, params);
+      var fallback = {
+        tree_hint: 'Example tree, try searching “git”, “docs” or “read”.',
+        tree_match_one: '{n} bookmark matches for “{q}”',
+        tree_match_many: '{n} bookmarks match for “{q}”'
+      };
+      var s = fallback[key] || key;
+      if (params) Object.keys(params).forEach(function (k) { s = s.split('{' + k + '}').join(params[k]); });
+      return s;
+    };
     count.textContent = q
-      ? visible + (visible === 1 ? ' bookmark matches' : ' bookmarks match') + ' for “' + input.value.trim() + '”'
-      : 'Example tree, try searching “git”, “docs” or “read”.';
+      ? t(visible === 1 ? 'tree_match_one' : 'tree_match_many', { n: visible, q: input.value.trim() })
+      : t('tree_hint', {});
   }
   input.addEventListener('input', apply);
+  document.addEventListener('alltab:langchange', function () { apply(); });
 })();
 </script>
 
@@ -462,5 +499,6 @@
   });
 })();
 </script>
+<script src="i18n.js"></script>
 </body>
 </html>
