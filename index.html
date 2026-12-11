@@ -11,62 +11,97 @@
 <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
 <style>
-  :root{--md-primary:#0B5CAD;--md-on-primary:#FFFFFF;--md-primary-container:#D2E4FF;--md-on-primary-container:#001D35;--md-secondary-container:#DCE7F5;--md-on-secondary-container:#10233B;--md-tertiary-container:#C6E8DD;--md-on-tertiary-container:#05301F;--md-surface:#F9FAFF;--md-surface-container:#EEF2FA;--md-surface-container-high:#E2EAF4;--md-on-surface:#171C22;--md-on-surface-variant:#41474F;--md-outline:#71787F;--md-outline-variant:#C3C9D1}
-  @media (prefers-color-scheme: dark){:root{--md-primary:#A3C8FF;--md-on-primary:#00315E;--md-primary-container:#004884;--md-on-primary-container:#D2E4FF;--md-secondary-container:#39485E;--md-on-secondary-container:#DCE7F5;--md-tertiary-container:#2D5546;--md-on-tertiary-container:#C6E8DD;--md-surface:#111418;--md-surface-container:#1D2126;--md-surface-container-high:#272C33;--md-on-surface:#E2E7EE;--md-on-surface-variant:#C3C9D1;--md-outline:#8D939C;--md-outline-variant:#41474F}}
+  :root{
+    --md-primary:#0B5CAD; --md-on-primary:#FFFFFF;
+    --md-primary-container:#D2E4FF; --md-on-primary-container:#001D35;
+    --md-secondary-container:#DCE7F5; --md-on-secondary-container:#10233B;
+    --md-tertiary-container:#C6E8DD; --md-on-tertiary-container:#05301F;
+    --md-surface:#F9FAFF; --md-surface-container:#EEF2FA; --md-surface-container-high:#E2EAF4;
+    --md-on-surface:#171C22; --md-on-surface-variant:#41474F;
+    --md-outline:#71787F; --md-outline-variant:#C3C9D1;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --md-primary:#A3C8FF; --md-on-primary:#00315E;
+      --md-primary-container:#004884; --md-on-primary-container:#D2E4FF;
+      --md-secondary-container:#39485E; --md-on-secondary-container:#DCE7F5;
+      --md-tertiary-container:#2D5546; --md-on-tertiary-container:#C6E8DD;
+      --md-surface:#111418; --md-surface-container:#1D2126; --md-surface-container-high:#272C33;
+      --md-on-surface:#E2E7EE; --md-on-surface-variant:#C3C9D1;
+      --md-outline:#8D939C; --md-outline-variant:#41474F;
+    }
+  }
   *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
   body{margin:0;background:var(--md-surface);color:var(--md-on-surface);
     font-family:Roboto,"Segoe UI",system-ui,-apple-system,sans-serif;
-    font-size:16px;line-height:24px;font-weight:400;letter-spacing:.15px}
+    font-size:16px;line-height:24px;letter-spacing:.15px}
   .wrap{max-width:1200px;margin:0 auto;padding:0 24px}
   a{color:var(--md-primary)}
-  /* M3 type scale */
-  .display{font-size:clamp(40px,6vw,57px);line-height:1.12;font-weight:400;letter-spacing:-.25px;margin:0}
+  .display{font-size:clamp(38px,5.2vw,56px);line-height:1.12;font-weight:400;letter-spacing:-.25px;margin:0}
   .headline-m{font-size:28px;line-height:36px;font-weight:400;margin:0}
   .headline-s{font-size:24px;line-height:32px;font-weight:400;margin:0}
-  .title-l{font-size:22px;line-height:28px;font-weight:400;margin:0}
   .title-m{font-size:16px;line-height:24px;font-weight:500;letter-spacing:.15px;margin:0}
   .body-l{font-size:16px;line-height:24px;letter-spacing:.5px}
   .body-m{font-size:14px;line-height:20px;letter-spacing:.25px}
   .label-l{font-size:14px;line-height:20px;font-weight:500;letter-spacing:.1px}
   .onvar{color:var(--md-on-surface-variant)}
-  /* App bar */
   header.topbar{position:sticky;top:0;z-index:10;background:var(--md-surface);border-bottom:1px solid var(--md-outline-variant)}
-  .topbar-in{display:flex;align-items:center;gap:12px;height:64px}
+  .topbar-in{display:flex;align-items:center;gap:12px;min-height:64px;padding-top:8px;padding-bottom:8px}
   .topbar-in img{width:36px;height:36px;border-radius:10px}
-  .topbar nav{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
+  .topbar nav{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap;align-items:center}
   .topbar nav a{color:var(--md-on-surface-variant);text-decoration:none;padding:8px 12px;border-radius:9999px}
   .topbar nav a:hover{background:var(--md-surface-container-high);color:var(--md-on-surface)}
-  /* Buttons (M3) */
+  .icon-btn{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:9999px;color:var(--md-on-surface-variant);flex:0 0 auto}
+  .icon-btn:hover{background:var(--md-surface-container-high);color:var(--md-on-surface)}
+  .icon-btn svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
   .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 24px;border-radius:9999px;
-    font-size:14px;line-height:20px;font-weight:500;letter-spacing:.1px;text-decoration:none;white-space:nowrap}
+    font-size:14px;line-height:20px;font-weight:500;letter-spacing:.1px;text-decoration:none;white-space:nowrap;border:0;cursor:pointer;font-family:inherit}
   .btn.filled{background:var(--md-primary);color:var(--md-on-primary)}
-  .btn.filled:hover{box-shadow:0 1px 2px rgba(0,0,0,.18),0 2px 6px rgba(0,0,0,.12)}
   .btn.tonal{background:var(--md-secondary-container);color:var(--md-on-secondary-container)}
-  .btn.outlined{background:transparent;color:var(--md-primary);border:1px solid var(--md-outline)}
   .btn.on-tonal-outlined{background:transparent;color:var(--md-on-primary-container);border:1px solid var(--md-on-primary-container)}
   .btn-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
-  /* Chips */
-  .chips{display:flex;gap:8px;flex-wrap:wrap}
-  .chip{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border:1px solid var(--md-outline-variant);
+  .chip{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:4px 12px;border:1px solid var(--md-outline-variant);
     border-radius:8px;font-size:14px;line-height:20px;font-weight:500;letter-spacing:.1px;color:var(--md-on-surface-variant)}
-  .chip svg{width:18px;height:18px;stroke:var(--md-primary);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-  /* Hero: tonal container, left aligned */
+  .chip svg{width:18px;height:18px;stroke:var(--md-primary);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
+  .chips{display:flex;gap:8px;flex-wrap:wrap}
   .hero{margin-top:32px}
   .hero-box{background:var(--md-surface-container);border-radius:28px;padding:48px 40px;
-    display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
-  @media (max-width:900px){.hero-box{grid-template-columns:1fr;padding:32px 24px}}
-  .hero-box .eyebrow{color:var(--md-primary)}
+    display:grid;grid-template-columns:1.02fr .98fr;gap:48px;align-items:start}
+  @media (max-width:920px){.hero-box{grid-template-columns:1fr;padding:32px 24px}}
+  .hero-box .eyebrow-row{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+  .hero-box .eyebrow-row .chip{background:var(--md-surface)}
   .hero-box .tag{margin:16px 0 0;max-width:34rem}
   .hero-box .btn-row{margin-top:28px}
-  .hero-box .chips{margin-top:24px}
-  .hero-shot{margin:0}
-  .hero-shot img{width:100%;height:auto;display:block;border-radius:20px;border:1px solid var(--md-outline-variant);
-    box-shadow:0 1px 2px rgba(0,0,0,.14),0 8px 24px rgba(0,0,0,.10)}
-  /* Sections */
-  section{padding:80px 0 0}
+  .hero-box .chips{margin-top:28px}
+  /* Bookmark tree mock */
+  .tree-card{background:var(--md-surface);border:1px solid var(--md-outline-variant);border-radius:20px;padding:16px}
+  .tree-search{display:flex;align-items:center;gap:10px;border:1px solid var(--md-outline-variant);border-radius:9999px;padding:0 16px;height:44px;margin-bottom:8px;background:var(--md-surface-container)}
+  .tree-search svg{width:20px;height:20px;stroke:var(--md-on-surface-variant);fill:none;stroke-width:2;stroke-linecap:round;flex:0 0 auto}
+  .tree-search input{border:0;outline:0;background:transparent;font:inherit;font-size:14px;color:var(--md-on-surface);width:100%}
+  .tree-search input::placeholder{color:var(--md-on-surface-variant)}
+  .tree details{margin:0}
+  .tree summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:12px;font-weight:500}
+  .tree summary::-webkit-details-marker{display:none}
+  .tree summary:hover{background:var(--md-surface-container-high)}
+  .tree summary .chev{width:18px;height:18px;stroke:var(--md-on-surface-variant);fill:none;stroke-width:2.2;stroke-linecap:round;transition:transform .18s}
+  .tree details[open] > summary .chev{transform:rotate(90deg)}
+  .tree summary .ficon{width:20px;height:20px;stroke:var(--md-primary);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+  .tree .count{margin-left:auto;font-size:12px;color:var(--md-on-surface-variant);background:var(--md-surface-container-high);border-radius:9999px;padding:1px 8px}
+  .tree-children{margin:2px 0 6px 20px;border-left:1px solid var(--md-outline-variant);padding-left:14px}
+  .bm{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px}
+  .bm:hover{background:var(--md-surface-container-high)}
+  .bm .ava{flex:0 0 auto;width:28px;height:28px;border-radius:9999px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700}
+  .bm .bt{min-width:0}
+  .bm .bt .t{display:block;font-size:14px;line-height:20px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .bm .bt .d{display:block;font-size:12px;line-height:16px;color:var(--md-on-surface-variant)}
+  .bm .star{margin-left:auto;width:17px;height:17px;fill:#B7791F;flex:0 0 auto}
+  .bm .tagchip{font-size:11px;line-height:16px;font-weight:500;border:1px solid var(--md-outline-variant);border-radius:6px;padding:1px 7px;color:var(--md-on-surface-variant);flex:0 0 auto}
+  .hidden-row{display:none !important}
+  section{padding:88px 0 0}
   .section-head{max-width:44rem;margin-bottom:36px}
   .section-head .body-l{margin:12px 0 0}
-  /* Cards: outlined, medium shape */
   .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
   @media (max-width:1000px){.cards{grid-template-columns:repeat(2,1fr)}}
   @media (max-width:640px){.cards{grid-template-columns:1fr}}
@@ -76,24 +111,32 @@
   .card .ico svg{width:22px;height:22px;stroke:var(--md-on-secondary-container);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
   .card h3{margin:2px 0 6px}
   .card p{margin:0}
-  /* Screenshots */
-  .shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:24px}
+  .shots{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  @media (max-width:1000px){.shots{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:640px){.shots{grid-template-columns:1fr}}
   .shot{margin:0}
   .shot img{width:100%;height:auto;display:block;border-radius:16px;border:1px solid var(--md-outline-variant)}
-  .shot figcaption{margin-top:10px;text-align:left}
-  /* AllTab promo */
-  .promo{background:var(--md-primary-container);color:var(--md-on-primary-container);border-radius:28px;padding:44px 40px}
+  .shot figcaption{margin-top:10px;text-align:center}
+  .promo{background:var(--md-primary-container);color:var(--md-on-primary-container);border-radius:28px;padding:44px 40px;text-align:center}
   @media (max-width:640px){.promo{padding:32px 24px}}
-  .promo .body-l{max-width:38rem;margin:12px 0 0}
-  .promo .btn-row{margin-top:24px}
+  .promo .body-l{max-width:38rem;margin:12px auto 0}
+  .promo .btn-row{margin-top:24px;justify-content:center}
   .promo .filled{background:var(--md-primary);color:var(--md-on-primary)}
-  /* Footer */
   footer{margin-top:96px;background:var(--md-surface-container);border-top:1px solid var(--md-outline-variant)}
   .foot-in{padding:32px 0 40px}
-  .foot-links{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
-  .foot-links a{color:var(--md-on-surface-variant);text-decoration:none;padding:8px 12px;border-radius:9999px}
-  .foot-links a:hover{background:var(--md-surface-container-high)}
-  @media (max-width:640px){ section{padding-top:56px} footer{margin-top:64px} }
+  .foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:32px}
+  @media (max-width:900px){.foot-grid{grid-template-columns:1fr 1fr}}
+  @media (max-width:560px){.foot-grid{grid-template-columns:1fr}}
+  .foot-brand{display:flex;align-items:center;gap:12px}
+  .foot-brand img{width:36px;height:36px;border-radius:10px}
+  .foot-col h3{margin:0 0 10px}
+  .foot-col a{display:block;padding:4px 0;color:var(--md-on-surface-variant);text-decoration:none}
+  .foot-col a:hover{color:var(--md-primary);text-decoration:underline}
+  .foot-bottom{border-top:1px solid var(--md-outline-variant);margin-top:28px;padding-top:16px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+  @media (max-width:640px){
+    section{padding-top:56px} footer{margin-top:64px}
+    .topbar nav a.label-l{display:none}
+  }
 </style>
 </head>
 <body>
@@ -106,7 +149,6 @@
       <a class="label-l" href="#features">Features</a>
       <a class="label-l" href="#screenshots">Screenshots</a>
       <a class="label-l" href="#privacy">Privacy</a>
-      <a class="label-l" href="#support">Support</a>
     </nav>
   </div>
 </header>
@@ -116,67 +158,101 @@
   <div class="hero">
     <div class="hero-box">
       <div>
-        <p class="eyebrow label-l">Bookmark manager</p>
-        <h1 class="display">MyFavManager</h1>
-        <p class="tag body-l onvar">See, sort and clean your Chrome bookmarks: tree, search, duplicates, import and export — in five languages.</p>
+        <div class="eyebrow-row">
+          <span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6-4z"/></svg>Bookmark manager</span>
+        </div>
+        <h1 class="display">Your bookmarks, finally in order.</h1>
+        <p class="tag body-l onvar">See, sort and clean your Chrome bookmarks: tree view, instant search, duplicates, tags, dead-link scans and backups — in five languages, entirely on your device.</p>
         <div class="btn-row">
           <a class="btn filled" href="#screenshots">See it in action</a>
           <a class="btn tonal" href="#features">Explore features</a>
         </div>
-        <div class="chips"><span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>100% local</span><span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>5 languages</span><span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>No account</span></div>
+        <div class="chips">
+          <span class="chip"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>100% local</span>
+          <span class="chip"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>No account</span>
+          <span class="chip"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>5 languages</span>
+        </div>
       </div>
-      <figure class="hero-shot">
-        <img src="assets/01-bookmarks.png" alt="MyFavManager showing bookmarks in a folders tree" width="1280" height="800">
-      </figure>
+      <div class="tree-card">
+        <div class="tree-search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg>
+          <input id="treeSearch" type="search" placeholder="Search this example tree…" aria-label="Search the example bookmark tree">
+        </div>
+        <div class="tree" id="tree">
+          <details open>
+            <summary><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg><svg class="ficon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>Work<span class="count">3</span></summary>
+            <div class="tree-children">
+              <div class="bm"><span class="ava" style="background:#D2E4FF;color:#001D35">G</span><span class="bt"><span class="t">GitHub</span><span class="d">github.example.com</span></span><span class="tagchip">dev</span><svg class="star" viewBox="0 0 24 24" aria-label="Starred"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg></div>
+              <div class="bm"><span class="ava" style="background:#F5E0C8;color:#2A1A05">M</span><span class="bt"><span class="t">MDN Web Docs</span><span class="d">developer.mozilla.org</span></span><span class="tagchip">docs</span></div>
+              <div class="bm"><span class="ava" style="background:#C6E8DD;color:#05301F">C</span><span class="bt"><span class="t">Chrome Extensions docs</span><span class="d">developer.chrome.com</span></span><span class="tagchip">dev</span></div>
+            </div>
+          </details>
+          <details open>
+            <summary><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg><svg class="ficon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>Reading<span class="count">2</span></summary>
+            <div class="tree-children">
+              <div class="bm"><span class="ava" style="background:#E8DEF8;color:#1D192B">W</span><span class="bt"><span class="t">Wikipedia — Bookmark (computing)</span><span class="d">wikipedia.org</span></span></div>
+              <div class="bm"><span class="ava" style="background:#FFD8E4;color:#31111D">N</span><span class="bt"><span class="t">Design notes — week 12</span><span class="d">notes.example.com</span></span><span class="tagchip">read later</span><svg class="star" viewBox="0 0 24 24" aria-label="Starred"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg></div>
+            </div>
+          </details>
+          <details>
+            <summary><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg><svg class="ficon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>Recipes<span class="count">2</span></summary>
+            <div class="tree-children">
+              <div class="bm"><span class="ava" style="background:#FFE5C2;color:#3A2700">R</span><span class="bt"><span class="t">Classic hummus</span><span class="d">recipes.example.com</span></span></div>
+              <div class="bm"><span class="ava" style="background:#DCCFF8;color:#2A1450">S</span><span class="bt"><span class="t">Weeknight tomato pasta</span><span class="d">recipes.example.com</span></span></div>
+            </div>
+          </details>
+        </div>
+        <p class="body-m onvar" id="treeCount" style="margin:10px 4px 0">Example tree — try searching “git”, “docs” or “read”.</p>
+      </div>
     </div>
   </div>
 
   <section id="features">
     <div class="section-head">
-      <h2 class="headline-m">Bookmarks, finally under control</h2>
-      <p class="body-l onvar">A complete manager for the bookmarks you already have in Chrome: find, tag, clean and back them up — all on your device.</p>
+      <h2 class="headline-m">Everything to keep your bookmarks clean</h2>
+      <p class="body-l onvar">A complete manager for the bookmarks you already have in Chrome. Nothing leaves your device.</p>
     </div>
     <div class="cards">
       <div class="card">
         <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6-4z"/></svg></div>
         <div>
-          <h3>Your bookmarks, your way</h3>
-          <p>Tree, list and grid views with fast search, tags, stars and notes on every bookmark.</p>
+          <h3 class="title-m">Your bookmarks, your way</h3>
+          <p class="body-m onvar">Tree, list and grid views with fast search, tags, stars and notes on every bookmark.</p>
         </div>
       </div>
       <div class="card">
         <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg></div>
         <div>
-          <h3>Find duplicates</h3>
-          <p>Duplicates detected by normalized URL, with merge and cleanup tools to keep only what you need.</p>
+          <h3 class="title-m">Find duplicates</h3>
+          <p class="body-m onvar">Duplicates detected by normalized URL, with merge and cleanup tools to keep only what you need.</p>
         </div>
       </div>
       <div class="card">
         <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg></div>
         <div>
-          <h3>Dead-link scanner</h3>
-          <p>A manual, cancellable scan flags broken links so you can remove or fix them.</p>
+          <h3 class="title-m">Dead-link scanner</h3>
+          <p class="body-m onvar">A manual, cancellable scan flags broken links so you can remove or fix them.</p>
         </div>
       </div>
       <div class="card">
         <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg></div>
         <div>
-          <h3>Tidy up fast</h3>
-          <p>Empty-folder cleanup, A–Z reorder, folder merging and rules that file new bookmarks by domain.</p>
+          <h3 class="title-m">Tidy up fast</h3>
+          <p class="body-m onvar">Empty-folder cleanup, A–Z reorder, folder merging and rules that file new bookmarks by domain.</p>
         </div>
       </div>
       <div class="card">
         <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg></div>
         <div>
-          <h3>Import & export</h3>
-          <p>Netscape HTML (Chrome) and JSON with tags and notes — always with a preview before importing.</p>
+          <h3 class="title-m">Import &amp; export</h3>
+          <p class="body-m onvar">Netscape HTML (Chrome) and JSON with tags and notes — always with a preview before importing.</p>
         </div>
       </div>
       <div class="card">
         <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
         <div>
-          <h3>Sessions & backups</h3>
-          <p>Save and restore window sessions, with an automatic weekly backup. Tags and notes stay on this device.</p>
+          <h3 class="title-m">Sessions &amp; backups</h3>
+          <p class="body-m onvar">Save and restore window sessions, with an automatic weekly backup. Tags and notes stay on this device.</p>
         </div>
       </div>
     </div>
@@ -190,15 +266,15 @@
     <div class="shots">
       <figure class="shot">
         <img src="assets/01-bookmarks.png" alt="MyFavManager showing bookmarks in a folders tree" width="1280" height="800" loading="lazy">
-        <figcaption>Manager — folders tree, search and tags</figcaption>
+        <figcaption class="label-l onvar">Manager — folders tree, search and tags</figcaption>
       </figure>
       <figure class="shot">
         <img src="assets/02-cleanup.png" alt="MyFavManager cleanup tools for duplicates and dead links" width="1280" height="800" loading="lazy">
-        <figcaption>Cleanup — duplicates and dead links</figcaption>
+        <figcaption class="label-l onvar">Cleanup — duplicates and dead links</figcaption>
       </figure>
       <figure class="shot">
         <img src="assets/03-settings.png" alt="MyFavManager settings page" width="1280" height="800" loading="lazy">
-        <figcaption>Settings — language, theme and sync</figcaption>
+        <figcaption class="label-l onvar">Settings — language, theme and sync</figcaption>
       </figure>
     </div>
   </section>
@@ -207,16 +283,17 @@
     <div class="section-head" style="margin-bottom:16px">
       <h2 class="headline-m">Privacy</h2>
     </div>
-    <p class="body-l onvar" style="max-width:44rem">MyFavManager works 100% locally. Your bookmarks, tags and notes never leave your device; only settings can sync, if you enable it. Read the full <a href="https://alltabteam.github.io/extensions-privacy/#myfavmanager">privacy policy</a>.</p>
+    <p class="body-l onvar" style="max-width:44rem">MyFavManager works 100% locally: your bookmarks, tags and notes never leave your device; only settings can sync, if you enable it. Read the full <a href="https://alltabteam.github.io/extensions-privacy/#myfavmanager">privacy policy</a>.</p>
   </section>
 
   <section>
     <div class="promo">
       <h2 class="headline-s">More from AllTab</h2>
-      <p class="body-l"><strong>AllTab</strong> is the all-in-one tab and session manager for Chrome: organize your tabs, save sessions and restore them whenever you need. Made by the same team.</p>
+      <p class="body-l">AllTab is the all-in-one tab and session manager for Chrome: organize your tabs, save sessions and restore them whenever you need. Made by the same team.</p>
       <div class="btn-row">
         <a class="btn filled" href="https://alltab.pages.dev/">Visit the AllTab website</a>
         <a class="btn on-tonal-outlined" href="https://chromewebstore.google.com/detail/ipgjkljonmehebcgcbinidmlcioabdog">AllTab on the Chrome Web Store</a>
+        <a class="btn on-tonal-outlined" href="https://alltab.pages.dev/donate.html">♥ Donate to AllTab</a>
       </div>
     </div>
   </section>
@@ -225,15 +302,66 @@
 
 <footer id="support">
   <div class="wrap foot-in">
-    <div class="foot-links">
-      <a class="label-l" href="https://alltabteam.github.io/extensions-privacy/#myfavmanager">Privacy policy</a>
-      <a class="label-l" href="https://github.com/alltabteam/myfavmanager/issues">Support</a>
-      <a class="label-l" href="https://github.com/alltabteam/myfavmanager">Source repository</a>
-      <a class="label-l" href="https://alltab.pages.dev/">AllTab</a>
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">
+          <img src="assets/favicon-32.png" alt="" width="36" height="36">
+          <span class="title-m">MyFavManager</span>
+        </div>
+        <p class="body-m onvar" style="margin:12px 0 0;max-width:20rem">See, sort and clean your Chrome bookmarks — entirely on your device.</p>
+      </div>
+      <div class="foot-col">
+        <h3 class="title-m">Explore</h3>
+        <a class="body-m" href="#features">Features</a>
+        <a class="body-m" href="#screenshots">Screenshots</a>
+        <a class="body-m" href="#privacy">Privacy</a>
+      </div>
+      <div class="foot-col">
+        <h3 class="title-m">AllTab</h3>
+        <a class="body-m" href="https://alltab.pages.dev/">AllTab website</a>
+        <a class="body-m" href="https://alltab.pages.dev/donate.html">Donate to AllTab</a>
+        <a class="body-m" href="https://chromewebstore.google.com/detail/ipgjkljonmehebcgcbinidmlcioabdog">AllTab on the Chrome Web Store</a>
+        <a class="body-m" href="https://alltabteam.github.io/extensions-privacy/">All extensions</a>
+      </div>
+      <div class="foot-col">
+        <h3 class="title-m">Support</h3>
+        <a class="body-m" href="https://alltab.pages.dev/">Contact AllTab</a>
+        <a class="body-m" href="https://alltabteam.github.io/extensions-privacy/#myfavmanager">Privacy policy</a>
+      </div>
     </div>
-    <p class="body-m onvar">MyFavManager by AllTab · This page loads no trackers and no third-party resources.</p>
+    <div class="foot-bottom">
+      <span class="body-m onvar">© 2026 AllTab</span>
+      <span class="body-m onvar">No trackers · No third-party resources</span>
+    </div>
   </div>
 </footer>
+
+<script>
+(function () {
+  var input = document.getElementById('treeSearch');
+  var count = document.getElementById('treeCount');
+  var rows = Array.prototype.slice.call(document.querySelectorAll('#tree .bm'));
+  function apply() {
+    var q = input.value.trim().toLowerCase();
+    var visible = 0;
+    rows.forEach(function (row) {
+      var hay = row.textContent.toLowerCase();
+      var show = !q || hay.indexOf(q) !== -1;
+      row.classList.toggle('hidden-row', !show);
+      if (show) visible++;
+    });
+    document.querySelectorAll('#tree details').forEach(function (d) {
+      var any = Array.prototype.some.call(d.querySelectorAll('.bm'), function (r) { return !r.classList.contains('hidden-row'); });
+      if (q && any) d.open = true;
+      d.style.display = (!q || any) ? '' : 'none';
+    });
+    count.textContent = q
+      ? visible + (visible === 1 ? ' bookmark matches' : ' bookmarks match') + ' for “' + input.value.trim() + '”'
+      : 'Example tree — try searching “git”, “docs” or “read”.';
+  }
+  input.addEventListener('input', apply);
+})();
+</script>
 
 </body>
 </html>
